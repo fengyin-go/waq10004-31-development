@@ -1,5 +1,6 @@
 import { MODULE_BY_KEY } from '@/data/modules'
 import { allRows, listRows, resetRows, saveRows } from '@/data/local-store'
+import { resetBatches } from '@/data/batch-store'
 import type { ActionResult, EntryRow, ModuleMeta, OverviewResult, PageResult } from '@/data/types'
 import { domainFor } from '@/domain'
 
@@ -81,6 +82,8 @@ export function runAction(key: string, id: number, action: string): ActionResult
 
 export function resetModule(key: string): PageResult {
   resetRows(key)
+  // 回到示例数据时，动物观测的批量采用单也一并清空，避免旧批次挡住重新勾选。
+  if (key === 'wildlife') resetBatches()
   return listEntries(key)
 }
 

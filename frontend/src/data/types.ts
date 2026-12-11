@@ -28,8 +28,12 @@ export type PageResult = {
   size: number
 }
 
-export type ActionResult = {
-  ok: boolean
+/** 支持分页的业务模块：每页大小固定，首屏必须能在生产浏览器里直接开始勾选。 */
+export type PagedModule = {
+  pageSize: number
+}
+
+export type ActionResult = {  ok: boolean
   message: string
 }
 
